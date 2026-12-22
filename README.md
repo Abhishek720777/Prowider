@@ -1,13 +1,38 @@
 # Prowider – Lead Generation & Automatic Distribution System
 
+## Live Demo & Repository
+- **Live Frontend (Vercel)**: https://frontend-ten-navy-32.vercel.app
+- **Live Backend API (AWS EC2 + Caddy HTTPS)**: https://prowider.duckdns.org
+- **GitHub Repository**: https://github.com/Abhishek720777/Prowider
+
 ## Project Structure
 ```
 Prowider/
-  backend/     # Spring Boot 3.4, Spring Data JPA, PostgreSQL, WebSockets (STOMP), JWT (httpOnlyCookie)
+  backend/     # Spring Boot 3.4, Spring Data JPA, PostgreSQL, WebSockets (STOMP), JWT (httpOnlyCookie), Dockerfile
   frontend/    # Next.js App Router, Standard CSS (src/styles/), SockJS + STOMP
 ```
 
-## Setup & Installation
+## Architecture & Flow Diagram
+```mermaid
+flowchart LR
+    U[Customer / Admin Browser] -->|HTTPS| V[Vercel: Next.js Frontend]
+    V -->|REST API + httpOnly JWT| C[AWS EC2: Caddy HTTPS Proxy]
+    V <-->|WSS / SockJS| C
+    C -->|HTTP :8080| B[Docker: Spring Boot Backend]
+    B -->|JPA + Pessimistic Locks| R[(AWS RDS: PostgreSQL)]
+```
+
+## Deployment Details
+1. **Database (AWS RDS PostgreSQL)**:
+   - Managed PostgreSQL instance (`prowider` database) with public/VPC security group access on port `5432`.
+2. **Backend (AWS EC2 + Docker + Caddy)**:
+   - Multi-stage `backend/Dockerfile` builds and runs `prowider-backend-1.0.0.jar` on port `8080`.
+   - **DuckDNS** (`prowider.duckdns.org`) + **Caddy** reverse proxy provides automatic Let's Encrypt HTTPS (`443` -> `localhost:8080`) for secure `httpOnly` cookies and `wss://` WebSockets.
+   - Configured via environment variables (`DATABASE_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `WEBHOOK_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `CORS_ALLOWED_ORIGINS`, `COOKIE_SECURE`).
+3. **Frontend (Vercel)**:
+   - Deployed from `frontend/` root directory with `NEXT_PUBLIC_API_URL=https://prowider.duckdns.org`.
+
+## Local Setup & Installation
 
 ### 1. Database (PostgreSQL)
 Create a PostgreSQL database named `prowider`:
@@ -16,7 +41,7 @@ CREATE DATABASE prowider;
 ```
 
 ### 2. Backend (`backend/`)
-Copy `backend/.env.example` to `backend/.env` (or export environment variables):
+Copy `backend/.env.example` to `backend/.env` and set your PostgreSQL credentials:
 ```bash
 cd backend
 mvn spring-boot:run
@@ -44,14 +69,29 @@ Open `http://localhost:3000`.
 - `payment_records` & `payment_events`: tracks pending subscriptions and idempotent webhook processing (`event_id` unique).
 
 ## Lead Distribution & Concurrency
-- All lead submissions execute inside a `@Transactional` boundary.
-- `Provider` rows are locked in deterministic `id ASC` order using `PESSIMISTIC_WRITE` (`SELECT ... FOR UPDATE`), preventing deadlocks and race conditions during simultaneous requests (e.g., 20 concurrent leads).
-- Mandatory providers are checked first; if any mandatory provider is inactive or out of quota, the lead is saved as `PENDING_ALLOCATION` with `pending_reason` recorded.
-- Remaining providers are selected via persistent round-robin stored in `rotation_states`.
+Every enquiry is automatically distributed to **exactly 3 providers** inside a single `@Transactional` boundary:
+- **Service 1**: Mandatory **Provider 1** + 2 providers selected via persistent round-robin from **Providers 2, 3, 4**.
+- **Service 2**: Mandatory **Provider 5** + 2 providers selected via persistent round-robin from **Providers 6, 7, 8**.
+- **Service 3**: Mandatory **Providers 1 and 4** + 1 provider selected via persistent round-robin from **Providers 2, 3, 5, 6, 7, 8**.
+- **Mandatory Provider Fallback**: If a mandatory provider is inactive or has exhausted their monthly quota (`10`), the system does **not** silently violate the rule—it saves the lead as `PENDING_ALLOCATION` with `pending_reason` recorded.
+- **Concurrency Control**: `ProviderRepository.findAllForUpdateOrderByIdAsc()` uses `PESSIMISTIC_WRITE` (`SELECT ... FOR UPDATE` in PostgreSQL) ordered deterministically by `id ASC`. Simultaneous requests serialize cleanly at the row lock, preventing deadlocks and ensuring no provider ever exceeds their monthly quota of 10.
 
 ## Webhook Security & Duplicate Prevention
-- `POST /api/webhook/payment-success` verifies `X-Webhook-Signature` using HMAC-SHA256 with `WEBHOOK_SECRET`.
+- `POST /api/webhook/payment-success` verifies `X-Webhook-Signature` using HMAC-SHA256 with `WEBHOOK_SECRET` (invalid signatures return `401 Unauthorized`).
 - `payment_events.event_id` has a database unique constraint; repeated webhook calls for the same `eventId` are ignored idempotently without resetting quotas.
+
+## Testing Guide
+1. **Customer Enquiry (`/request-service`)**:
+   - Submit an enquiry for `Service 1` with mobile `9999999999` → succeeds and assigns to 3 providers.
+   - Submit again with `9999999999` for `Service 1` → rejected (`409 Conflict`).
+   - Submit with `9999999999` for `Service 2` → succeeds.
+2. **Real-Time Dashboard (`/dashboard`)**:
+   - Open `/dashboard` in one tab and `/request-service` in another. Submit a lead and observe `/dashboard` update automatically via WebSockets without refreshing.
+3. **Admin Test Tools (`/test-tools`, protected by JWT `httpOnly` cookie via `/login`)**:
+   - **Generate 10 / 20 Simultaneous**: Fires concurrent threads to verify quota caps (`10/10`) and zero race conditions.
+   - **Toggle Provider Active**: Deactivate `Provider 1`, submit a `Service 1` lead, and verify it is saved as `PENDING_ALLOCATION`; reactivate and click **Retry**.
+   - **Payment Webhooks**: Test **Successful Payment** (resets quota to 10), **Failed Payment**, **Trigger Duplicate Webhook** (second call ignored), and **Test Invalid Signature** (`401 Unauthorized`).
+   - **Notification Recovery**: Click **Generate Lead (Fail Notification)**, then click **Retry** under Failed Notifications.
 
 ## API Documentation
 - `POST /api/leads` — Public customer enquiry submission
