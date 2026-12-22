@@ -3,7 +3,6 @@
 ## Live Demo & Repository
 - **Live Frontend (Vercel)**: https://frontend-ten-navy-32.vercel.app
 - **Live Backend API (AWS EC2 + Caddy HTTPS)**: https://prowider.duckdns.org
-- **GitHub Repository**: https://github.com/Abhishek720777/Prowider
 
 ## Project Structure
 ```
@@ -31,6 +30,36 @@ flowchart LR
    - Configured via environment variables (`DATABASE_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JWT_SECRET`, `WEBHOOK_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `CORS_ALLOWED_ORIGINS`, `COOKIE_SECURE`).
 3. **Frontend (Vercel)**:
    - Deployed from `frontend/` root directory with `NEXT_PUBLIC_API_URL=https://prowider.duckdns.org`.
+
+## Prerequisites & Environment Variables
+
+### Prerequisites
+- **Java**: JDK 21+ (tested with Java 21 / 25)
+- **Maven**: 3.9+
+- **Node.js**: 20+ (tested with v22.18.0) & npm 10+
+- **PostgreSQL**: 15+ (local or AWS RDS)
+- **Docker**: 24+ (for containerized backend deployment)
+
+### Environment Variables
+**Backend (`backend/.env`)**:
+| Variable | Description | Default / Example |
+|---|---|---|
+| `PORT` | Backend server port | `8080` |
+| `DATABASE_URL` | PostgreSQL JDBC URL | `jdbc:postgresql://localhost:5432/prowider` |
+| `DB_USERNAME` | PostgreSQL username | `postgres` |
+| `DB_PASSWORD` | PostgreSQL password | `postgres` |
+| `JWT_SECRET` | HMAC key for JWT (min 32 chars) | `prowider-super-secret-jwt-key-...` |
+| `JWT_EXPIRATION_MS` | JWT expiry in ms | `86400000` |
+| `WEBHOOK_SECRET` | Shared secret for HMAC-SHA256 webhook verification | `prowider-webhook-shared-secret-2026` |
+| `CORS_ALLOWED_ORIGINS` | Allowed frontend origin(s) | `http://localhost:3000` |
+| `ADMIN_USERNAME` | Admin login username for `/test-tools` | `admin` |
+| `ADMIN_PASSWORD` | Admin login password for `/test-tools` | `admin123` |
+| `COOKIE_SECURE` | Set `true` in production HTTPS | `false` |
+
+**Frontend (`frontend/.env.local`)**:
+| Variable | Description | Default / Example |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | Backend base URL (REST + WebSockets) | `http://localhost:8080` |
 
 ## Local Setup & Installation
 
