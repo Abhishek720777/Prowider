@@ -9,8 +9,8 @@ const rust = "#c94d2d";
 function Brand() {
   return <a className="pw-brand" href="#pw-top" aria-label="Prowider home">
     <svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true">
-      <path fill={rust} d="M1 9 17 0l16 9-16 9zM1 12l14 8v16L1 28zM19 20l14-8v12l-14 8z"/>
-      <path stroke={paper} strokeWidth="3" d="m9 4 16 9v7"/>
+      <path fill={rust} d="M1 9 17 0l16 9-16 9zM1 12l14 8v16L1 28zM19 20l14-8v12l-14 8z" />
+      <path stroke={paper} strokeWidth="3" d="m9 4 16 9v7" />
     </svg>Prowider
   </a>;
 }
@@ -23,75 +23,75 @@ function Request() {
 function Street() {
   return <svg className="pw-street" viewBox="0 0 1440 420" aria-hidden="true">
     <defs>
-      <linearGradient id="pw-fade" x2="0%" y2="100%"><stop stopColor="black"/><stop offset=".34" stopColor="white"/></linearGradient>
-      <mask id="pw-mask"><rect width="1440" height="420" fill="url(#pw-fade)"/></mask>
+      <linearGradient id="pw-fade" x2="0%" y2="100%"><stop stopColor="black" /><stop offset=".34" stopColor="white" /></linearGradient>
+      <mask id="pw-mask"><rect width="1440" height="420" fill="url(#pw-fade)" /></mask>
       <pattern id="pw-grain" width="160" height="160" patternUnits="userSpaceOnUse">
-        <filter id="pw-paper"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter>
-        <rect width="160" height="160" filter="url(#pw-paper)" opacity=".12"/>
+        <filter id="pw-paper"><feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch" /></filter>
+        <rect width="160" height="160" filter="url(#pw-paper)" opacity=".12" />
       </pattern>
       <g id="pw-tree">
-        <path fill="#769063" d="M-56 0Q-87-32-52-65Q-64-109-21-119Q5-155 32-117Q67-104 57-70Q98-28 57 0Z"/>
-        <path fill="#486c4e" d="M-66 0Q-80-40-39-52Q-18-84 9-52Q44-84 57-54Q91-55 78 0"/>
-        <path stroke={pine} strokeWidth="5" fill="none" d="M0 5v-109M0-34l34-40M0-57l-28-27"/>
+        <path fill="#769063" d="M-56 0Q-87-32-52-65Q-64-109-21-119Q5-155 32-117Q67-104 57-70Q98-28 57 0Z" />
+        <path fill="#486c4e" d="M-66 0Q-80-40-39-52Q-18-84 9-52Q44-84 57-54Q91-55 78 0" />
+        <path stroke={pine} strokeWidth="5" fill="none" d="M0 5v-109M0-34l34-40M0-57l-28-27" />
       </g>
       <g id="pw-window">
-        <path fill={paper} d="M-4-4h41v67H-4z"/>
-        <path fill="#31554c" d="M0 0h33v57H0z"/>
-        <path stroke="#e8d9bb" strokeWidth="3" d="M16 0v57M0 21h33"/>
-        <path stroke="#925039" strokeWidth="5" d="M-7 64h47"/>
+        <path fill={paper} d="M-4-4h41v67H-4z" />
+        <path fill="#31554c" d="M0 0h33v57H0z" />
+        <path stroke="#e8d9bb" strokeWidth="3" d="M16 0v57M0 21h33" />
+        <path stroke="#925039" strokeWidth="5" d="M-7 64h47" />
       </g>
       <g id="pw-wheel">
-        <circle r="32" fill="#162e29"/><circle r="20" fill="#aeb7a1"/>
-        <circle r="15" fill={paper}/><circle r="7" fill={pine}/>
-        <path stroke={pine} strokeWidth="3" d="M0-10v-4M0 10v4M10 0h4M-10 0h-4"/>
+        <circle r="32" fill="#162e29" /><circle r="20" fill="#aeb7a1" />
+        <circle r="15" fill={paper} /><circle r="7" fill={pine} />
+        <path stroke={pine} strokeWidth="3" d="M0-10v-4M0 10v4M10 0h4M-10 0h-4" />
       </g>
     </defs>
     <g className="pw-distance">
-      <circle cx="1072" cy="130" r="64" fill="#f4b562"/>
-      <path stroke={pine} strokeWidth="3" fill="none" strokeLinecap="round" d="M359 72q12-3 18 8 4-13 17-15m9-21q9-1 14 7 2-10 13-12m509 52q10-3 16 7 4-12 15-12"/>
-      <path fill="#e6dfc8" d="M0 240Q230 56 494 202T1000 170T1440 154V355H0Z"/>
-      {Array.from({length:32},(_,i)=>{
-        const y=182+(i*71)%94;
-        return <g key={i} transform={`translate(${i*49-30} ${y})`}>
-          <path fill={i%2?"#c3ccba":"#d1d5c0"} d="M0 160V0h12v-10h23V0h22v160"/>
-          <path stroke="#f3eedb" strokeWidth="5" strokeDasharray="9 8" d="M12 10v68m14-68v68m14-68v68"/>
+      <circle cx="1072" cy="130" r="64" fill="#f4b562" />
+      <path stroke={pine} strokeWidth="3" fill="none" strokeLinecap="round" d="M359 72q12-3 18 8 4-13 17-15m9-21q9-1 14 7 2-10 13-12m509 52q10-3 16 7 4-12 15-12" />
+      <path fill="#e6dfc8" d="M0 240Q230 56 494 202T1000 170T1440 154V355H0Z" />
+      {Array.from({ length: 32 }, (_, i) => {
+        const y = 182 + (i * 71) % 94;
+        return <g key={i} transform={`translate(${i * 49 - 30} ${y})`}>
+          <path fill={i % 2 ? "#c3ccba" : "#d1d5c0"} d="M0 160V0h12v-10h23V0h22v160" />
+          <path stroke="#f3eedb" strokeWidth="5" strokeDasharray="9 8" d="M12 10v68m14-68v68m14-68v68" />
         </g>;
       })}
     </g>
     <g className="pw-block">
-      {[280,375,466,545,910,990,1085,1170].map((x,i)=><use key={x} href="#pw-tree" transform={`translate(${x} 342) scale(${.64+i%3*.23})`}/>)}
-      {[0,1].map(side=><g key={side} transform={side?"translate(1444 24) scale(-1.04 .93)":"translate(0 0)"}>
-        {[0,1].map(n=><g key={n} transform={`translate(${n*157-26} ${n*88+15})`}>
-          <rect width="159" height="326" fill={side===n?"#df8965":"#efc276"}/>
-          <path fill="#aa5940" d="M0 0h159v18H0zM0 102h159v7H0z"/>
-          <path fill={paper} d="M0-5h164V6H0zM0 96h162v7H0z"/>
-          {[0,1,2,3].map(k=><use key={k} href="#pw-window" x={39+k%2*66} y={25+Math.floor(k/2)*92}/>)}
-          <path fill={pine} d="M22 326V219h114v107"/>
-          <path stroke={paper} strokeWidth="4" d="M79 220v106"/>
-          {Array.from({length:8},(_,j)=><path key={j} transform={`translate(${j*19+3} 198)`} fill={j%2?paper:rust} d="M0 0h19v27a9.5 9.5 0 0 1-19 0Z"/>)}
+      {[280, 375, 466, 545, 910, 990, 1085, 1170].map((x, i) => <use key={x} href="#pw-tree" transform={`translate(${x} 342) scale(${.64 + i % 3 * .23})`} />)}
+      {[0, 1].map(side => <g key={side} transform={side ? "translate(1444 24) scale(-1.04 .93)" : "translate(0 0)"}>
+        {[0, 1].map(n => <g key={n} transform={`translate(${n * 157 - 26} ${n * 88 + 15})`}>
+          <rect width="159" height="326" fill={side === n ? "#df8965" : "#efc276"} />
+          <path fill="#aa5940" d="M0 0h159v18H0zM0 102h159v7H0z" />
+          <path fill={paper} d="M0-5h164V6H0zM0 96h162v7H0z" />
+          {[0, 1, 2, 3].map(k => <use key={k} href="#pw-window" x={39 + k % 2 * 66} y={25 + Math.floor(k / 2) * 92} />)}
+          <path fill={pine} d="M22 326V219h114v107" />
+          <path stroke={paper} strokeWidth="4" d="M79 220v106" />
+          {Array.from({ length: 8 }, (_, j) => <path key={j} transform={`translate(${j * 19 + 3} 198)`} fill={j % 2 ? paper : rust} d="M0 0h19v27a9.5 9.5 0 0 1-19 0Z" />)}
         </g>)}
-        <use href="#pw-tree" transform="translate(187 345) scale(1.18)"/>
-        <path stroke={pine} strokeWidth="5" fill="none" d="M344 344V161q0-25 26-25h12"/>
-        <path fill={pine} d="M364 147q16-30 33 0z"/>
+        <use href="#pw-tree" transform="translate(187 345) scale(1.18)" />
+        <path stroke={pine} strokeWidth="5" fill="none" d="M344 344V161q0-25 26-25h12" />
+        <path fill={pine} d="M364 147q16-30 33 0z" />
       </g>)}
     </g>
-    <path fill="#e4cfaa" d="M0 340h1440v80H0z"/>
-    <path fill="#b4b69a" d="M0 359h1440v61H0z"/>
-    <path stroke={paper} strokeWidth="5" strokeDasharray="110 80" d="M0 404h1440"/>
+    <path fill="#e4cfaa" d="M0 340h1440v80H0z" />
+    <path fill="#b4b69a" d="M0 359h1440v61H0z" />
+    <path stroke={paper} strokeWidth="5" strokeDasharray="110 80" d="M0 404h1440" />
     <g className="pw-truck">
-      <ellipse cx="718" cy="376" rx="239" ry="10" fill={pine} opacity=".12"/>
-      <path fill={pine} d="M509 342h421v16H509z"/>
-      <rect x="502" y="153" width="306" height="186" rx="7" fill={pine}/>
-      <rect x="514" y="164" width="282" height="163" rx="3" fill="none" stroke="#94ab85" strokeWidth="2"/>
-      <path fill={rust} d="M815 208h70q13 0 20 14l32 66 15 4v58H815z"/>
-      <path fill="#f5ae74" d="M817 207h72l12 9h-84z"/>
-      <path fill="#c8dcd0" stroke={pine} strokeWidth="5" d="M833 228h56l28 58h-84z"/>
-      <path fill={pine} d="M875 228h5v58h-5zM832 298h18v5h-18zM928 340h34v15h-34z"/>
-      <path fill={paper} d="M939 306h13v16h-13zM503 308h10v18h-10z"/>
+      <ellipse cx="718" cy="376" rx="239" ry="10" fill={pine} opacity=".12" />
+      <path fill={pine} d="M509 342h421v16H509z" />
+      <rect x="502" y="153" width="306" height="186" rx="7" fill={pine} />
+      <rect x="514" y="164" width="282" height="163" rx="3" fill="none" stroke="#94ab85" strokeWidth="2" />
+      <path fill={rust} d="M815 208h70q13 0 20 14l32 66 15 4v58H815z" />
+      <path fill="#f5ae74" d="M817 207h72l12 9h-84z" />
+      <path fill="#c8dcd0" stroke={pine} strokeWidth="5" d="M833 228h56l28 58h-84z" />
+      <path fill={pine} d="M875 228h5v58h-5zM832 298h18v5h-18zM928 340h34v15h-34z" />
+      <path fill={paper} d="M939 306h13v16h-13zM503 308h10v18h-10z" />
       <text x="655" y="262" textAnchor="middle" fontFamily="Georgia,serif" fontSize="61" letterSpacing="-3" fill={paper}>Prowider</text>
-      <use href="#pw-wheel" x="581" y="347"/><use href="#pw-wheel" x="882" y="347"/>
+      <use href="#pw-wheel" x="581" y="347" /><use href="#pw-wheel" x="882" y="347" />
     </g>
-    <rect y="0" width="1440" height="420" mask="url(#pw-mask)" fill="url(#pw-grain)" style={{mixBlendMode:"multiply"}}/>
+    <rect y="0" width="1440" height="420" mask="url(#pw-mask)" fill="url(#pw-grain)" style={{ mixBlendMode: "multiply" }} />
   </svg>;
 }
 
@@ -110,55 +110,55 @@ export default function Home() {
     const section = story.current!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-    const clamp = (v:number) => Math.max(0, Math.min(1,v));
+    const clamp = (v: number) => Math.max(0, Math.min(1, v));
     function paint() {
       frame = 0;
       const box = section.getBoundingClientRect();
       const travel = clamp(-page.getBoundingClientRect().top / window.innerHeight);
-      const progress = clamp(-box.top / Math.max(1,box.height-window.innerHeight));
+      const progress = clamp(-box.top / Math.max(1, box.height - window.innerHeight));
       page.style.setProperty("--drive", reduced.matches ? "0" : String(travel));
-      section.style.setProperty("--route", String(reduced.matches ? 1 : clamp((progress-.12)*2.2)));
-      section.dataset.step = String(Math.min(2,Math.floor(progress*3)));
+      section.style.setProperty("--route", String(reduced.matches ? 1 : clamp((progress - .12) * 2.2)));
+      section.dataset.step = String(Math.min(2, Math.floor(progress * 3)));
     }
     function queue() {
       if (!frame) frame = requestAnimationFrame(paint);
     }
     paint();
-    window.addEventListener("scroll",queue,{passive:true});
-    window.addEventListener("resize",queue);
-    reduced.addEventListener("change",queue);
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    reduced.addEventListener("change", queue);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll",queue);
-      window.removeEventListener("resize",queue);
-      reduced.removeEventListener("change",queue);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      reduced.removeEventListener("change", queue);
     };
-  },[]);
+  }, []);
 
   return <div id="pw-top" ref={root}>
     <style>{css}</style>
     <header>
-      <Brand/>
+      <Brand />
       <nav aria-label="Main">
         <a href="#pw-how">How it works</a>
-        <a href="/dashboard">Provider dashboard <span aria-hidden="true"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" style={{display:"inline"}}><path d="M2 10 10 2M2 2h8v8" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></span></a>
+        <a href="/dashboard">Provider dashboard <span aria-hidden="true"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" style={{ display: "inline" }}><path d="M2 10 10 2M2 2h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></span></a>
       </nav>
     </header>
     <main>
       <section className="pw-hero">
         <div className="pw-copy">
-          <h1>One request.<br/><em>Three movers.</em></h1>
+          <h1>One request<br /><em>Three movers</em></h1>
           <p>Tell us what you’re moving. We’ll share your enquiry with three providers so you can compare quotes.</p>
-          <Request/>
+          <Request />
         </div>
-        <Street/>
+        <Street />
       </section>
       <section id="pw-how" ref={story} aria-label="How it works">
         <div className="pw-pin">
           <div className="pw-steps">
             <h2>How it works</h2>
-            {steps.map(([title,body],i)=><article key={title}>
-              <b aria-hidden="true">{i+1}</b>
+            {steps.map(([title, body], i) => <article key={title}>
+              <b aria-hidden="true">{i + 1}</b>
               <div><h3>{title}</h3><p>{body}</p></div>
             </article>)}
           </div>
@@ -166,11 +166,11 @@ export default function Home() {
             <figcaption>Example match · Service 1</figcaption>
             <div className="pw-ticket">Your enquiry</div>
             <svg preserveAspectRatio="none" viewBox="0 0 360 130" aria-hidden="true">
-              {[-120,0,120].map(x=><g key={x}>
-                {[false,true].map(active=><path key={String(active)} d={`M180 0 C180 80 ${180+x} 45 ${180+x} 130`} pathLength="1" fill="none" stroke={active?rust:"#bac5af"} strokeWidth="2" strokeDasharray="1" strokeDashoffset={active?"calc(1 - var(--route, 0))":0}/>)}
+              {[-120, 0, 120].map(x => <g key={x}>
+                {[false, true].map(active => <path key={String(active)} d={`M180 0 C180 80 ${180 + x} 45 ${180 + x} 130`} pathLength="1" fill="none" stroke={active ? rust : "#bac5af"} strokeWidth="2" strokeDasharray="1" strokeDashoffset={active ? "calc(1 - var(--route, 0))" : 0} />)}
               </g>)}
             </svg>
-            <div className="pw-results">{[1,2,3].map(id=><div key={id}>
+            <div className="pw-results">{[1, 2, 3].map(id => <div key={id}>
               <span aria-hidden="true">✓</span>Provider {id}
             </div>)}</div>
           </figure>
@@ -178,10 +178,10 @@ export default function Home() {
       </section>
       <section className="pw-end">
         <h2>Ready to <em>move?</em></h2>
-        <Request/>
+        <Request />
       </section>
     </main>
-    <footer><Brand/><a href="/test-tools">Testing panel <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" style={{display:"inline"}}><path d="M2 10 10 2M2 2h8v8" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg></a><a href="#pw-top">Back to top ↑</a></footer>
+    <footer><Brand /><a href="/test-tools">Testing panel <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" style={{ display: "inline" }}><path d="M2 10 10 2M2 2h8v8" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></a><a href="#pw-top">Back to top ↑</a></footer>
   </div>;
 }
 
