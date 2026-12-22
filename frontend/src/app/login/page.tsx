@@ -34,6 +34,8 @@ export default function LoginPage() {
       <h1 className="login-title">Admin Sign In</h1>
       <p className="login-subtitle">
         Sign in with your admin credentials to access protected Test Tools &amp; Webhook controls.
+        <br />
+        <small>Evaluator demo credentials: <strong>admin</strong> / <strong>admin123</strong></small>
       </p>
       <form className="login-form" onSubmit={handleLogin}>
         <input

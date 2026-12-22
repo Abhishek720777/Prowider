@@ -116,7 +116,7 @@ Every enquiry is automatically distributed to **exactly 3 providers** inside a s
    - Submit with `9999999999` for `Service 2` → succeeds.
 2. **Real-Time Dashboard (`/dashboard`)**:
    - Open `/dashboard` in one tab and `/request-service` in another. Submit a lead and observe `/dashboard` update automatically via WebSockets without refreshing.
-3. **Admin Test Tools (`/test-tools`, protected by JWT `httpOnly` cookie via `/login`)**:
+3. **Admin Test Tools (`/test-tools`, protected by JWT `httpOnly` cookie via `/login` — Demo credentials: `admin` / `admin123`)**:
    - **Generate 10 / 20 Simultaneous**: Fires concurrent threads to verify quota caps (`10/10`) and zero race conditions.
    - **Toggle Provider Active**: Deactivate `Provider 1`, submit a `Service 1` lead, and verify it is saved as `PENDING_ALLOCATION`; reactivate and click **Retry**.
    - **Payment Webhooks**: Test **Successful Payment** (resets quota to 10), **Failed Payment**, **Trigger Duplicate Webhook** (second call ignored), and **Test Invalid Signature** (`401 Unauthorized`).
