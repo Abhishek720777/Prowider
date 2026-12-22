@@ -88,10 +88,6 @@ export default function DashboardPage() {
     <div>
       <div className="dashboard-header">
         <h1 className="dashboard-title">Provider Dashboard</h1>
-        <div className="ws-badge">
-          <span className={`ws-dot ${wsConnected ? "connected" : ""}`} />
-          {wsConnected ? "Live WebSocket Connected" : "Connecting to WebSocket..."}
-        </div>
       </div>
 
       <div className="dashboard-controls">
