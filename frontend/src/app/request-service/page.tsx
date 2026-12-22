@@ -79,8 +79,12 @@ export default function RequestServicePage() {
             className="form-input"
             type="tel"
             required
+            pattern="[0-9]{10}"
+            minLength={10}
+            maxLength={10}
+            title="Please enter a valid 10-digit mobile number"
             value={mobileNumber}
-            onChange={(e) => setMobileNumber(e.target.value)}
+            onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, "").slice(0, 10))}
             placeholder="e.g. 9999999999"
           />
         </div>
@@ -118,9 +122,11 @@ export default function RequestServicePage() {
             id="description"
             className="form-textarea"
             required
+            minLength={10}
+            maxLength={500}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe what you need..."
+            placeholder="Describe what you need (10–500 characters)..."
           />
         </div>
 

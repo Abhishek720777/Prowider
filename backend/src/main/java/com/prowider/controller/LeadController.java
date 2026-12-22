@@ -7,6 +7,8 @@ import com.prowider.repository.ServiceRepository;
 import com.prowider.service.LeadDistributionService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,10 +34,14 @@ public class LeadController {
 
     public record LeadRequest(
             @NotBlank(message = "Customer name is required") String customerName,
-            @NotBlank(message = "Mobile number is required") String mobileNumber,
+            @NotBlank(message = "Mobile number is required")
+            @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be exactly 10 digits")
+            String mobileNumber,
             @NotBlank(message = "City is required") String city,
             @NotBlank(message = "Service type is required") String serviceCode,
-            @NotBlank(message = "Description is required") String description,
+            @NotBlank(message = "Description is required")
+            @Size(min = 10, max = 500, message = "Description must be between 10 and 500 characters")
+            String description,
             Boolean simulateNotificationFailure
     ) {}
 
